@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CELPIP Level 7+ 실전 연습기</title>
+  <style>
+    :root {
+      --primary: #9e1b32;
+      --primary-dark: #7a1224;
+      --navy: #1e293b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .nav-tabs button {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .nav-tabs button.active {
+      background: #fff;
+      color: var(--primary);
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-display {
+      font-size: 1.1rem;
+      font-weight: 700;
+      min-width: 58px;
+      text-align: center;
+    }
+    .timer-box button {
+      background: #fff;
+      color: var(--navy);
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .sub-nav button {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .sub-nav button.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .split-pane {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .split-pane { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .passage-box {
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .passage-box h3, .card h3 {
+      margin-top: 0;
+      color: var(--navy);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+    }
+    table.diagram {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    table.diagram th, table.diagram td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    table.diagram th {
+      background: #f8fafc;
+      color: var(--navy);
+    }
+    .question-item {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .question-item.correct { border-color: var(--green); background: var(--green-bg); }
+    .question-item.wrong { border-color: var(--red); background: var(--red-bg); }
+    .question-title { font-weight: 600; margin-bottom: 8px; }
+    .option-label {
+      display: block;
+      padding: 6px 10px;
+      margin: 4px 0;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+    }
+    .option-label:hover { background: #f1f5f9; }
+    .explanation {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: rgba(255,255,255,0.8);
+      padding: 8px;
+      border-radius: 5px;
+      display: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      min-height: 360px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .word-counter {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .word-counter.good { background: var(--green-bg); color: var(--green); }
+    .word-counter.over { background: var(--red-bg); color: var(--red); }
+    .hint-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    .score-banner {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+      background: var(--navy);
+      color: #fff;
+    }
+    .rec-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .hidden { display: none !important; }
+    .bullet-list li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CELPIP Level 7+ 실전 연습기</div>
+  <div class="nav-tabs">
+    <button class="active" onclick="switchMode('reading', this)">Reading</button>
+    <button onclick="switchMode('writing', this)">Writing</button>
+    <button onclick="switchMode('speaking', this)">Speaking</button>
+  </div>
+  <div class="timer-box">
+    <span>⏱</span>
+    <span id="timerDisplay" class="timer-display">11:00</span>
+    <button onclick="toggleTimer()" id="timerToggleBtn">시작</button>
+    <button onclick="resetTimer()">초기화</button>
+  </div>
+</header>
+
+<main>
+  <!-- READING -->
+  <section id="readingSection">
+    <div class="sub-nav" id="readingNav"></div>
+    <div class="split-pane">
+      <div class="card passage-box" id="readingPassage"></div>
+      <div class="card">
+        <div id="readingScoreBanner" class="score-banner"></div>
+        <div id="readingQuestions"></div>
+        <button class="btn-primary" onclick="gradeReading()">채점 및 Paraphrasing 해설 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writingSection" class="hidden">
+    <div class="sub-nav" id="writingNav"></div>
+    <div class="split-pane">
+      <div class="card">
+        <div id="writingPrompt"></div>
+        <details class="hint-box">
+          <summary style="cursor:pointer; font-weight:700;">📌 Level 7+ 만능 템플릿 & 어휘 치환표 보기</summary>
+          <div id="writingHint" style="margin-top:8px;"></div>
+        </details>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>답안 작성 (권장: 170 ~ 190 words)</strong>
+          <span id="wordCountBadge" class="word-counter">0 words</span>
+        </div>
+        <textarea id="writingArea" placeholder="여기에 영어로 답안을 작성하세요..." oninput="updateWordCount()"></textarea>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="copyWritingForAI()">AI 첨삭용 프롬프트와 함께 복사</button>
+          <button class="btn-secondary" onclick="document.getElementById('writingArea').value=''; updateWordCount();">지우기</button>
+        </div>
+        <div id="copyStatus" style="margin-top:8px; font-size:0.88rem; color:var(--green); font-weight:600;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKING -->
+  <section id="speakingSection" class="hidden">
+    <div class="sub-nav" id="speakingNav"></div>
+    <div class="split-pane">
+      <div class="card">
+        <div id="speakingPrompt"></div>
+        <details class="hint-box">
+          <summary style="cursor:pointer; font-weight:700;">🗣️ Task별 오프닝/구조 템플릿 보기</summary>
+          <div id="speakingHint" style="margin-top:8px;"></div>
+        </details>
+      </div>
+      <div class="card">
+        <h3>🎙️ 실전 녹음 및 자가 점검</h3>
+        <p style="font-size:0.92rem; color:var(--muted);">
+          준비 시간 타이머와 답변 시간 타이머를 누르고, 마이크 녹음을 통해 내 답변을 직접 들어보세요.<br/>
+          <strong>체크:</strong> ① 2초 이상 침묵 금지 ② 종료 5초 전까지 말하기 ③ 시제 정확도
+        </p>
+        <div class="rec-controls">
+          <button class="btn-secondary" id="prepTimerBtn" onclick="startSpeakingPhase('prep')">준비 타이머</button>
+          <button class="btn-primary" id="speakTimerBtn" onclick="startSpeakingPhase('speak')">답변 타이머</button>
+          <button class="btn-primary" style="background:#0f766e;" id="recBtn" onclick="toggleRecording()">● 녹음 시작</button>
+        </div>
+        <div id="recStatus" style="margin-top:10px; font-weight:600; color:var(--navy);"></div>
+        <audio id="audioPlayback" controls style="width:100%; margin-top:12px; display:none;"></audio>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const readingData = [
+  {
+    id: "jack",
+    title: "공식 Part 1: Jack's Trip",
+    timeSec: 660,
+    passage: `
+      <h3>Email: Jack to Phil (Europe Trip)</h3>
+      <p>Hi Phil,</p>
+      <p>Well, my results aren't in yet, but I'm through with exams! I feel pretty good about most of them, but I am a little scared about chemistry. Anyway, I think I deserve a break. I've decided to take the money I earned last summer and go on my first trip to Europe.</p>
+      <p>It's going to be an amazing trip. I'm going to fly to London first. I've always wanted to see Big Ben and shop on Oxford Street. After that, I'm going to meet up with some friends of mine who are studying business at the University of London. We are going to rent bikes and tour the English countryside. I hope we don't hit any sheep!</p>
+      <p>We are planning on biking down to Dover, and then taking the ferry across to France. You remember all those times I was sleeping in French class? Now I wish I'd paid more attention. I hope we meet some people who can speak English. Anyway, we're going to bike to Paris and spend a few days there, enjoying the street cafés and the art galleries. Then my friends are going to bike home, and I will ship my bike back to the rental office. It's fairly cheap to ship it—just an extra £20 on top of the £100 bike rental fee. The bike trip is a lot cheaper than it would have been to fly, which would have cost almost £200.</p>
+      <p>After my friends leave for London, I'm going to get on a train for Berlin. There are a few clubs I'd like to visit. Then I'm going on to Vienna. I'm hoping that you'll still be there then! My train gets into the station at 10 a.m. on July 3rd. I really hope you'll wait around until I get there. I've been looking forward to seeing the architecture of this beautiful city and would love for you to tour it with me.</p>
+      <p>Please let me know if this works for you.</p>
+      <p>Your friend,<br/>Jack</p>
+    `,
+    questions: [
+      {
+        q: "1. Jack has just",
+        opts: [
+          "completed his exams.",
+          "received his marks.",
+          "taken a trip.",
+          "rented a bicycle."
+        ],
+        ans: 0,
+        exp: "본문: 'I'm through with exams!' ↔ 'completed his exams.' (오답 함정: results aren't in yet → B 아님 / 여행·자전거는 미래 계획 going to → C, D 아님)"
+      },
+      {
+        q: "2. Jack wishes he had spent more time learning about",
+        opts: [
+          "biking.",
+          "architecture.",
+          "a language.",
+          "business."
+        ],
+        ans: 2,
+        exp: "본문: 'sleeping in French class? Now I wish I'd paid more attention.' → French(프랑스어) ↔ a language (오답 함정: architecture=비엔나 건축, business=런던 친구들 전공)"
+      },
+      {
+        q: "3. Shipping the bicycle will cost",
+        opts: [
+          "£20.",
+          "£100.",
+          "£120.",
+          "£200."
+        ],
+        ans: 0,
+        exp: "본문: 'just an extra £20 on top of the £100 bike rental fee' → 배송비(shipping)만 따로 £20입니다. (£100=대여료, £120=대여+배송 합계, £200=비행기값)"
+      },
+      {
+        q: "4. After Paris, the other cyclists will",
+        opts: [
+          "continue on to Berlin.",
+          "ship their bikes.",
+          "meet up with Phil.",
+          "return to London."
+        ],
+        ans: 3,
+        exp: "본문: 'my friends are going to bike home' / 'After my friends leave for London' → 다른 자전거 일행(친구들)은 런던으로 돌아갑니다. (A, B, C는 모두 Jack이 하는 행동)"
+      },
+      {
+        q: "5. Jack is",
+        opts: [
+          "inviting Phil on a bike trip.",
+          "hoping to meet Phil.",
+          "asking Phil for advice.",
+          "offering Phil help."
+        ],
+        ans: 1,
+        exp: "본문: 'I'm hoping that you'll still be there then! ... would love for you to tour it with me.' → 비엔나에서 Phil을 만나기를 바라고 있습니다. (자전거 여행은 런던 친구들과 하는 것)"
+      },
+      {
+        q: "6. Jack is mainly interested in",
+        opts: [
+          "shipping the bike back to London.",
+          "learning to speak French.",
+          "coordinating his trip plans.",
+          "exploring the Paris cafés."
+        ],
+        ans: 2,
+        exp: "이메일 전체 목적이 유럽 여행 일정을 공유하고 비엔나 도착 시간(7월 3일 오전 10시)에 맞춰 Phil과 일정을 조율('Please let me know if this works for you')하는 것이므로 C가 정답입니다. (A, B, D는 세부 사항)"
+      },
+      {
+        q: "3. Shipping the bicycle will cost",
+        opts: [
+          "£20.",
+          "£100.",
+          "£120.",
+          "£200."
+        ],
+        ans: 0,
+        exp: "본문: 'just an extra £20 on top of the £100 bike rental fee' → 배송비(shipping)만 따로 £20입니다. (£100=대여료, £120=대여+배송 합계, £200=비행기값)"
+      },
+      {
+        q: "4. After Paris, the other cyclists will",
+        opts: [
+          "continue on to Berlin.",
+          "ship their bikes.",
+          "meet up with Phil.",
+          "return to London."
+        ],
+        ans: 3,
+        exp: "본문: 'my friends are going to bike home' / 'After my friends leave for London' → 다른 자전거 일행(친구들)은 런던으로 돌아갑니다. (A, B, C는 모두 Jack이 하는 행동)"
+      },
+      {
+        q: "5. Jack is",
+        opts: [
+          "inviting Phil on a bike trip.",
+          "hoping to meet Phil.",
+          "asking Phil for advice.",
+          "offering Phil help."
+        ],
+        ans: 1,
+        exp: "본문: 'I'm hoping that you'll still be there then! ... would love for you to tour it with me.' → 비엔나에서 Phil을 만나기를 바라고 있습니다. (자전거 여행은 런던 친구들과 하는 것)"
+      },
+      {
+        q: "6. Jack is mainly interested in",
+        opts: [
+          "shipping the bike back to London.",
+          "learning to speak French.",
+          "coordinating his trip plans.",
+          "exploring the Paris cafés."
+        ],
+        ans: 2,
+        exp: "이메일 전체 목적이 유럽 여행 일정을 공유하고 비엔나 도착 시간(7월 3일 오전 10시)에 맞춰 Phil과 일정을 조율('Please let me know if this works for you')하는 것이므로 C가 정답입니다. (A, B, D는 세부 사항)"
+      },
+      {
+        q: "7. (Reply) I'm glad to hear that you are ______.",
+        opts: [
+          "taking some time off",
+          "flying to France",
+          "biking to London",
+          "meeting me in Berlin"
+        ],
+        ans: 0,
+        exp: "본문: 'I think I deserve a break.' ↔ 'taking some time off' (프랑스는 페리 이용, 런던으로 자전거 타고 가는 건 친구들, Phil은 비엔나에 있음)"
+      },
+      {
+        q: "8. (Reply) It's a good thing you ______ last summer; that has made all this possible.",
+        opts: [
+          "travelled to France",
+          "bought that new bike",
+          "took that chemistry class",
+          "spent all those hours working"
+        ],
+        ans: 3,
+        exp: "본문: 'take the money I earned last summer and go on my first trip to Europe.' → 지난여름에 돈을 번 것(일한 것) ↔ 'spent all those hours working'"
+      },
+      {
+        q: "9. (Reply) England will be beautiful this time of year. You will get a great view of it ________.",
+        opts: [
+          "after you get back from France",
+          "on your way to the ferry",
+          "from the connecting train",
+          "just before you get to London"
+        ],
+        ans: 1,
+        exp: "본문: 'tour the English countryside... biking down to Dover, and then taking the ferry across to France.' → 도버 페리 타러 가는 길에 영국 시골 풍경을 보게 됨 (A: 프랑스로 간 뒤 영국에 돌아오지 않음, C: 기차는 베를린행)"
+      },
+      {
+        q: "10. (Reply) Luckily, I am still in Vienna, so I can _______.",
+        opts: [
+          "pick you up from the airport",
+          "accompany you to a Berlin club",
+          "meet you at the train station",
+          "find a place to store your bike"
+        ],
+        ans: 2,
+        exp: "본문: 'My train gets into the station at 10 a.m. on July 3rd.' → 비엔나에 기차로 도착하므로 기차역에서 만날 수 있습니다. (A: 공항 아님, B: Phil은 비엔나에 있음, D: 자전거는 파리에서 이미 반납 배송함)"
+      },
+      {
+        q: "11. (Reply) Why don't you send me a list of _______ and I will work out a schedule for you to visit.",
+        opts: [
+          "the buildings you want to see",
+          "the things you want to buy",
+          "the friends you want to visit",
+          "the places you want to eat"
+        ],
+        ans: 0,
+        exp: "본문: 'looking forward to seeing the architecture of this beautiful city' → architecture(건축물) ↔ the buildings you want to see"
+      }
+    ]
+  },
+  {
+    id: "housing",
+    title: "공식 Part 2: Housing",
+    timeSec: 540,
+    passage: `
+      <h3>Housing Options Chart</h3>
+      <table class="diagram">
+        <tr><th>Property</th><th>Location & Type</th><th>Details</th></tr>
+        <tr>
+          <td><strong>The Winston</strong></td>
+          <td>Heart of the city, newly-built 18-floor high-rise (short walk to transit & shopping)</td>
+          <td>2-bed, 2-floor penthouse; dishwasher/washer/dryer; fitness & games room; $2,200/mo (hydro extra); Aug 1st</td>
+        </tr>
+        <tr>
+          <td><strong>Waterside Heights</strong></td>
+          <td>Quiet ravine beside U of B campus (apartment)</td>
+          <td>3-bed, 2-bath; 2 parking spaces included; ensuite laundry; $2,100/mo + utilities; Sep 1st</td>
+        </tr>
+        <tr>
+          <td><strong>Pike Estates</strong></td>
+          <td>Outside of town off Hwy 415 (5-min drive to U of B, 15-min to downtown; townhouse)</td>
+          <td>2-bed; 1 parking space; laundry connections in basement; $2,200/mo + utilities; available immediately</td>
+        </tr>
+        <tr>
+          <td><strong>The Montfort</strong></td>
+          <td>40-min bus ride to campus (century-old apartment, students welcome)</td>
+          <td>2-bed; parking for monthly fee; laundromat 10 mins away; $1,900/mo all included; Sep 1st</td>
+        </tr>
+      </table>
+      <h3>Email: Decision Time!</h3>
+      <p><strong>To:</strong> Sabrina P &lt;sabrina.p@uofb.ca&gt;<br/><strong>From:</strong> Zahra S &lt;zahra.s@uofb.ca&gt;</p>
+      <p>Hi Sabrina,<br/>I know we've been talking about this for some time, but with the school year approaching, I think we really need to decide where to live. I've compiled a list of <strong>1.______</strong>—see attached.<br/>As for the location, I know that you want to be close to the <strong>2.______</strong>, so the penthouse listing will probably appeal most to you. However, to minimize my debts, I've decided to avoid taking out a student loan this year. With that in mind, I'm leaning towards the <strong>3._____</strong>. Financially speaking, <strong>4._____</strong> could also be a good choice since it gives us the option of renting out the extra room. Pike Estates really looks like a wonderful place. It's too bad that we would need to <strong>5.________</strong>.<br/>Let me know what you think, and I'll start making calls tomorrow.<br/>Zahra</p>
+    `,
+    questions: [
+      {
+        q: "1. I've compiled a list of ______—see attached.",
+        opts: [
+          "houses near the school",
+          "apartments to consider",
+          "rooms for rent to call",
+          "on-campus student housing"
+        ],
+        ans: 1,
+        exp: "표의 매물들은 1인용 방(C)도 아니고, 교내 기숙사(D)도 아니며, 학교 근처 단독주택(A)도 아닙니다(시내 고층빌딩·버스 40분 거리 등 포함). 전체가 검토할 만한 임대 아파트/유닛 목록이므로 B가 정답입니다."
+      },
+      {
+        q: "2. I know that you want to be close to the ______, so the penthouse listing will probably appeal most to you.",
+        opts: [
+          "downtown nightlife",
+          "U of B campus",
+          "highway to school",
+          "historic district"
+        ],
+        ans: 0,
+        exp: "펜트하우스 매물(The Winston)은 'right in the heart of the city(시내 중심가)'에 있으므로 downtown nightlife(A)가 정답입니다. (B=Waterside Heights, C=Pike Estates, D=The Montfort)"
+      },
+      {
+        q: "3. With that in mind, I'm leaning towards the _____.",
+        opts: [
+          "high-rise building",
+          "ravine complex",
+          "out-of-town townhome",
+          "historic building"
+        ],
+        ans: 3,
+        exp: "빚을 줄이기 위해 학자금 대출을 피하려 하므로 가장 저렴한 매물($1,900/month, all included)인 The Montfort(historic building, 'century-old architectural gem')가 정답입니다."
+      },
+      {
+        q: "4. Financially speaking, _____ could also be a good choice since it gives us the option of renting out the extra room.",
+        opts: [
+          "The Winston",
+          "Waterside Heights",
+          "Pike Estates",
+          "The Montfort"
+        ],
+        ans: 1,
+        exp: "두 사람(Zahra & Sabrina)이 쓰고도 남는 방(extra room)을 세주려면 3베드룸이어야 합니다. 표에서 유일한 3-bedroom 유닛은 Waterside Heights(B)입니다."
+      },
+      {
+        q: "5. Pike Estates really looks like a wonderful place. It's too bad that we would need to ________.",
+        opts: [
+          "park on the street",
+          "drive 15 minutes to campus",
+          "wait before moving in",
+          "use the basement for laundry"
+        ],
+        ans: 3,
+        exp: "Pike Estates 표: 'laundry connections in basement' ↔ 'use the basement for laundry' (B: 캠퍼스는 차로 5분, 다운타운이 15분 / C: available immediately 즉시 입주 가능 / A: 1 parking space 있음)"
+      },
+      {
+        q: "6. What is true about Zahra?",
+        opts: [
+          "She is starting school soon.",
+          "She wants to move tomorrow.",
+          "She wants to live close to the school campus.",
+          "She is asking Sabrina to contact the landlords."
+        ],
+        ans: 0,
+        exp: "이메일: 'with the school year approaching' / 'student loan this year' → 개학이 다가오고 있습니다(A). (B: 내일 이사 X, 내일 전화 시작 O / C: 40분 거리 The Montfort 선호 / D: 본인이 전화함)"
+      },
+      {
+        q: "7. What is Zahra worried about?",
+        opts: [
+          "finding a tenant",
+          "spending money",
+          "using public transportation",
+          "falling behind her studies"
+        ],
+        ans: 1,
+        exp: "이메일: 'to minimize my debts, I've decided to avoid taking out a student loan' / 'Financially speaking...' → 빚과 지출(spending money)을 걱정하고 있습니다."
+      },
+      {
+        q: "8. What does Zahra's email show?",
+        opts: [
+          "She thinks this is an urgent matter.",
+          "Sabrina is not interested in moving.",
+          "She wants one location in particular.",
+          "Sabrina will not want a roommate."
+        ],
+        ans: 0,
+        exp: "제목 'Decision Time!', 'with the school year approaching, I think we really need to decide where to live', 'start making calls tomorrow' → 시급한 일이라고 생각함(A)."
+      }
+    ]
+  },
+  {
+    id: "banff",
+    title: "공식 Part 3: Banff Centre",
+    timeSec: 600,
+    passage: `
+      <h3>The Banff Centre</h3>
+      <p><strong>A.</strong> Although established in 1933 as a drama school, the Banff Centre (formerly the Banff School of Fine Arts), in the Rocky Mountains of Alberta, now offers programs in dance, music, film, literature, visual arts, and new media (art that utilizes communicative technologies and digital media). It has been called the largest arts and creativity incubator on the planet, an attribute justified by the over 7,000 artists who participate in its programs. Some of the more famous participants include Oscar Peterson, who set up a Jazz Workshop at the Centre in 1974, W. O. Mitchell, who received the first annual Banff Centre School of Fine Arts Award, and Sharon Pollock, one of Canada's leading English playwrights.</p>
+      <p><strong>B.</strong> Despite its worldwide fame, very few people in Canada have heard of the Centre. For that reason, plans have been developed to establish several radio stations, a television channel, a website, and a publishing venture in order to promote the Centre—both its artists and its works. In addition, performance and exhibition venues for the artists’ works will begin to include spaces in downtown Banff.</p>
+      <p><strong>C.</strong> Financial aid is provided, in part due to government grants, so acceptance to any of the Centre’s programs (which focus on applied research, independent study, creation, collaboration, production, performance, and/or dissemination of new work) is based on creative rather than financial capacity. Revenue is also generated by the many performances and festivals featuring the participants’ work and by the Centre’s conference facilities, which can accommodate groups of up to 1,000 people with 60 meeting spaces, 400 hotel rooms and suites, dining rooms, and recreation facilities.</p>
+      <p><strong>D.</strong> In addition to its focus on the arts, through the Peter Lougheed Leadership Institute and in connection with the University of Alberta, the Banff Centre also offers programs in leadership, including specialized programs for indigenous peoples. As with its arts programs, the focus is on innovation, particularly given the belief that a different type of leader and a different definition of leadership is now required. Other non-arts programs foster the development of creative solutions to environmental and sustainability concerns. These programs are particularly appropriate, given the Centre’s unique and amazing location in the mountains. Consistent with these programs, the Centre itself is managed in a very “green” way, aiming for minimal impact on the environment.</p>
+      <p><strong>E.</strong> Not given in any of the above paragraphs.</p>
+    `,
+    questions: [
+      {
+        q: "1. The Centre is known for nurturing some renowned talent.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 0,
+        exp: "A 문단: 'creativity incubator' ↔ 'nurturing', 'more famous participants (Oscar Peterson, W. O. Mitchell, Sharon Pollock)' ↔ 'renowned talent'"
+      }
+    ]
+  },
+  {
+    id: "housing",
+    title: "공식 Part 2: Housing",
+    timeSec: 540,
+    passage: `
+      <h3>Housing Options Chart</h3>
+      <table class="diagram">
+        <tr><th>Property</th><th>Location & Type</th><th>Details</th></tr>
+        <tr>
+          <td><strong>The Winston</strong></td>
+          <td>Heart of the city, newly-built 18-floor high-rise (short walk to transit & shopping)</td>
+          <td>2-bed, 2-floor penthouse; dishwasher/washer/dryer; fitness & games room; $2,200/mo (hydro extra); Aug 1st</td>
+        </tr>
+        <tr>
+          <td><strong>Waterside Heights</strong></td>
+          <td>Quiet ravine beside U of B campus (apartment)</td>
+          <td>3-bed, 2-bath; 2 parking spaces included; ensuite laundry; $2,100/mo + utilities; Sep 1st</td>
+        </tr>
+        <tr>
+          <td><strong>Pike Estates</strong></td>
+          <td>Outside of town off Hwy 415 (5-min drive to U of B, 15-min to downtown; townhouse)</td>
+          <td>2-bed; 1 parking space; laundry connections in basement; $2,200/mo + utilities; available immediately</td>
+        </tr>
+        <tr>
+          <td><strong>The Montfort</strong></td>
+          <td>40-min bus ride to campus (century-old apartment, students welcome)</td>
+          <td>2-bed; parking for monthly fee; laundromat 10 mins away; $1,900/mo all included; Sep 1st</td>
+        </tr>
+      </table>
+      <h3>Email: Decision Time!</h3>
+      <p><strong>To:</strong> Sabrina P &lt;sabrina.p@uofb.ca&gt;<br/><strong>From:</strong> Zahra S &lt;zahra.s@uofb.ca&gt;</p>
+      <p>Hi Sabrina,<br/>I know we've been talking about this for some time, but with the school year approaching, I think we really need to decide where to live. I've compiled a list of <strong>1.______</strong>—see attached.<br/>As for the location, I know that you want to be close to the <strong>2.______</strong>, so the penthouse listing will probably appeal most to you. However, to minimize my debts, I've decided to avoid taking out a student loan this year. With that in mind, I'm leaning towards the <strong>3._____</strong>. Financially speaking, <strong>4._____</strong> could also be a good choice since it gives us the option of renting out the extra room. Pike Estates really looks like a wonderful place. It's too bad that we would need to <strong>5.________</strong>.<br/>Let me know what you think, and I'll start making calls tomorrow.<br/>Zahra</p>
+    `,
+    questions: [
+      {
+        q: "1. I've compiled a list of ______—see attached.",
+        opts: [
+          "houses near the school",
+          "apartments to consider",
+          "rooms for rent to call",
+          "on-campus student housing"
+        ],
+        ans: 1,
+        exp: "표의 매물들은 1인용 방(C)도 아니고, 교내 기숙사(D)도 아니며, 학교 근처 단독주택(A)도 아닙니다(시내 고층빌딩·버스 40분 거리 등 포함). 전체가 검토할 만한 임대 아파트/유닛 목록이므로 B가 정답입니다."
+      },
+      {
+        q: "2. I know that you want to be close to the ______, so the penthouse listing will probably appeal most to you.",
+        opts: [
+          "downtown nightlife",
+          "U of B campus",
+          "highway to school",
+          "historic district"
+        ],
+        ans: 0,
+        exp: "펜트하우스 매물(The Winston)은 'right in the heart of the city(시내 중심가)'에 있으므로 downtown nightlife(A)가 정답입니다. (B=Waterside Heights, C=Pike Estates, D=The Montfort)"
+      },
+      {
+        q: "3. With that in mind, I'm leaning towards the _____.",
+        opts: [
+          "high-rise building",
+          "ravine complex",
+          "out-of-town townhome",
+          "historic building"
+        ],
+        ans: 3,
+        exp: "빚을 줄이기 위해 학자금 대출을 피하려 하므로 가장 저렴한 매물($1,900/month, all included)인 The Montfort(historic building, 'century-old architectural gem')가 정답입니다."
+      },
+      {
+        q: "4. Financially speaking, _____ could also be a good choice since it gives us the option of renting out the extra room.",
+        opts: [
+          "The Winston",
+          "Waterside Heights",
+          "Pike Estates",
+          "The Montfort"
+        ],
+        ans: 1,
+        exp: "두 사람(Zahra & Sabrina)이 쓰고도 남는 방(extra room)을 세주려면 3베드룸이어야 합니다. 표에서 유일한 3-bedroom 유닛은 Waterside Heights(B)입니다."
+      },
+      {
+        q: "5. Pike Estates really looks like a wonderful place. It's too bad that we would need to ________.",
+        opts: [
+          "park on the street",
+          "drive 15 minutes to campus",
+          "wait before moving in",
+          "use the basement for laundry"
+        ],
+        ans: 3,
+        exp: "Pike Estates 표: 'laundry connections in basement' ↔ 'use the basement for laundry' (B: 캠퍼스는 차로 5분, 다운타운이 15분 / C: available immediately 즉시 입주 가능 / A: 1 parking space 있음)"
+      },
+      {
+        q: "6. What is true about Zahra?",
+        opts: [
+          "She is starting school soon.",
+          "She wants to move tomorrow.",
+          "She wants to live close to the school campus.",
+          "She is asking Sabrina to contact the landlords."
+        ],
+        ans: 0,
+        exp: "이메일: 'with the school year approaching' / 'student loan this year' → 개학이 다가오고 있습니다(A). (B: 내일 이사 X, 내일 전화 시작 O / C: 40분 거리 The Montfort 선호 / D: 본인이 전화함)"
+      },
+      {
+        q: "7. What is Zahra worried about?",
+        opts: [
+          "finding a tenant",
+          "spending money",
+          "using public transportation",
+          "falling behind her studies"
+        ],
+        ans: 1,
+        exp: "이메일: 'to minimize my debts, I've decided to avoid taking out a student loan' / 'Financially speaking...' → 빚과 지출(spending money)을 걱정하고 있습니다."
+      },
+      {
+        q: "8. What does Zahra's email show?",
+        opts: [
+          "She thinks this is an urgent matter.",
+          "Sabrina is not interested in moving.",
+          "She wants one location in particular.",
+          "Sabrina will not want a roommate."
+        ],
+        ans: 0,
+        exp: "제목 'Decision Time!', 'with the school year approaching, I think we really need to decide where to live', 'start making calls tomorrow' → 시급한 일이라고 생각함(A)."
+      }
+    ]
+  },
+  {
+    id: "banff",
+    title: "공식 Part 3: Banff Centre",
+    timeSec: 600,
+    passage: `
+      <h3>The Banff Centre</h3>
+      <p><strong>A.</strong> Although established in 1933 as a drama school, the Banff Centre (formerly the Banff School of Fine Arts), in the Rocky Mountains of Alberta, now offers programs in dance, music, film, literature, visual arts, and new media (art that utilizes communicative technologies and digital media). It has been called the largest arts and creativity incubator on the planet, an attribute justified by the over 7,000 artists who participate in its programs. Some of the more famous participants include Oscar Peterson, who set up a Jazz Workshop at the Centre in 1974, W. O. Mitchell, who received the first annual Banff Centre School of Fine Arts Award, and Sharon Pollock, one of Canada's leading English playwrights.</p>
+      <p><strong>B.</strong> Despite its worldwide fame, very few people in Canada have heard of the Centre. For that reason, plans have been developed to establish several radio stations, a television channel, a website, and a publishing venture in order to promote the Centre—both its artists and its works. In addition, performance and exhibition venues for the artists’ works will begin to include spaces in downtown Banff.</p>
+      <p><strong>C.</strong> Financial aid is provided, in part due to government grants, so acceptance to any of the Centre’s programs (which focus on applied research, independent study, creation, collaboration, production, performance, and/or dissemination of new work) is based on creative rather than financial capacity. Revenue is also generated by the many performances and festivals featuring the participants’ work and by the Centre’s conference facilities, which can accommodate groups of up to 1,000 people with 60 meeting spaces, 400 hotel rooms and suites, dining rooms, and recreation facilities.</p>
+      <p><strong>D.</strong> In addition to its focus on the arts, through the Peter Lougheed Leadership Institute and in connection with the University of Alberta, the Banff Centre also offers programs in leadership, including specialized programs for indigenous peoples. As with its arts programs, the focus is on innovation, particularly given the belief that a different type of leader and a different definition of leadership is now required. Other non-arts programs foster the development of creative solutions to environmental and sustainability concerns. These programs are particularly appropriate, given the Centre’s unique and amazing location in the mountains. Consistent with these programs, the Centre itself is managed in a very “green” way, aiming for minimal impact on the environment.</p>
+      <p><strong>E.</strong> Not given in any of the above paragraphs.</p>
+    `,
+    questions: [
+      {
+        q: "1. The Centre is known for nurturing some renowned talent.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 0,
+        exp: "A 문단: 'creativity incubator' ↔ 'nurturing', 'more famous participants (Oscar Peterson, W. O. Mitchell, Sharon Pollock)' ↔ 'renowned talent'"
+      }
+    ]
+  },
+  {
+    id: "p1",
+    title: "Part 1: Correspondence",
+    timeSec: 660,
+    passage: `
+      <h3>Email: Urgent Maintenance Request – Unit 408</h3>
+      <p><strong>From:</strong> Daniel Brooks<br/><strong>To:</strong> Maplewood Property Management<br/><strong>Subject:</strong> Urgent Maintenance Request – Unit 408</p>
+      <p>Dear Property Manager,</p>
+      <p>I have been a tenant in Unit 408 at Maplewood Apartments for the past three years, and I have always appreciated how well-maintained the building is. However, I am writing to bring an urgent issue to your attention regarding the heating system in my apartment.</p>
+      <p>Over the past four days, the radiator in my living room has been making a loud banging noise whenever it turns on, and more importantly, it is barely producing any heat. Given that temperatures have dropped below minus ten degrees Celsius this week, the apartment has become uncomfortably cold, especially at night. I have already tried bleeding the radiator valve following the instructions in the tenant handbook, but it made no difference.</p>
+      <p>Since I work from home, staying in a freezing room all day is affecting my productivity and health. I would greatly appreciate it if you could send a qualified technician to inspect and repair the system as soon as possible. I am available any weekday between 9:00 a.m. and 4:00 p.m.</p>
+      <p>Thank you for your prompt attention to this matter.<br/>Sincerely,<br/>Daniel Brooks</p>
+    `,
+    questions: [
+      {
+        q: "1. Why is Daniel writing to Maplewood Property Management?",
+        opts: [
+          "To renew his apartment lease for another three years",
+          "To complain about noisy neighbours in Unit 408",
+          "To report a malfunctioning heating unit that needs repair",
+          "To request a copy of the tenant handbook"
+        ],
+        ans: 2,
+        exp: "heating system... barely producing any heat ↔ malfunctioning heating unit"
+      },
+      {
+        q: "2. What did Daniel do before sending this email?",
+        opts: [
+          "He bought a portable space heater.",
+          "He attempted a basic fix using the building's guide.",
+          "He asked a technician to visit his apartment.",
+          "He turned off the radiator completely."
+        ],
+        ans: 1,
+        exp: "tried bleeding the radiator valve following the instructions in the tenant handbook ↔ attempted a basic fix using the building's guide"
+      },
+      {
+        q: "3. How does the cold apartment affect Daniel?",
+        opts: [
+          "He has to go to a coffee shop to work.",
+          "He cannot sleep at all during the night.",
+          "It is interfering with his remote work and well-being.",
+          "He is considering moving out next week."
+        ],
+        ans: 2,
+        exp: "work from home... affecting my productivity and health ↔ interfering with his remote work and well-being"
+      },
+      {
+        q: "4. Reply blank: 'A certified technician will visit tomorrow at 10:00 a.m., as you mentioned you are ________.'",
+        opts: [
+          "working outside the apartment on weekdays",
+          "available during regular business hours on weekdays",
+          "only free on weekends",
+          "away from home until 4:00 p.m."
+        ],
+        ans: 1,
+        exp: "available any weekday between 9:00 a.m. and 4:00 p.m. ↔ available during regular business hours on weekdays"
+      }
+    ]
+  },
+  {
+    id: "p2",
+    title: "Part 2: Apply a Diagram",
+    timeSec: 540,
+    passage: `
+      <h3>Community Workshop Schedule</h3>
+      <table class="diagram">
+        <tr><th>Workshop</th><th>Day & Time</th><th>Fee</th><th>Level</th><th>Max</th></tr>
+        <tr><td><strong>Digital Photography</strong></td><td>Tue 6:00–8:00 p.m.</td><td>$45</td><td>Beginner</td><td>12</td></tr>
+        <tr><td><strong>Urban Gardening</strong></td><td>Sat 10:00–12:00 p.m.</td><td>$30</td><td>All levels</td><td>15</td></tr>
+        <tr><td><strong>French Cooking</strong></td><td>Thu 7:00–9:00 p.m.</td><td>$65</td><td>Intermediate</td><td>8</td></tr>
+        <tr><td><strong>Watercolor Painting</strong></td><td>Sat 2:00–4:00 p.m.</td><td>$40</td><td>Beginner</td><td>10</td></tr>
+      </table>
+      <h3>Email from Liam</h3>
+      <p>Hi Mina,<br/>I saw the new community workshop schedule and I'd love for us to sign up for one together! Since we both work late on weekdays, a weekend session would work best for us. Also, neither of us has any prior experience in art or gardening, and I'm trying to keep my spending under $35 this month. Which one should we pick?<br/>– Liam</p>
+    `,
+    questions: [
+      {
+        q: "5. Which workshop fits all of Liam's criteria?",
+        opts: ["Digital Photography", "Urban Gardening", "French Cooking", "Watercolor Painting"],
+        ans: 1,
+        exp: "주말(Sat) + 경험 없음(All levels) + $35 미만($30) 조건을 모두 만족하는 것은 Urban Gardening입니다."
+      },
+      {
+        q: "6. Why can't Liam join the French Cooking class?",
+        opts: [
+          "It is only for beginners.",
+          "It has too many participants.",
+          "It is held on a weekday evening and exceeds his budget.",
+          "It takes place at the same time as Watercolor Painting."
+        ],
+        ans: 2,
+        exp: "목요일 저녁(Thu 7-9 p.m.)이며 $65로 예산($35)을 초과합니다."
+      },
+      {
+        q: "7. If Liam's budget increased to $50 and he wanted an art-related weekend class for beginners, which one could he choose?",
+        opts: ["Digital Photography", "Urban Gardening", "French Cooking", "Watercolor Painting"],
+        ans: 3,
+        exp: "Sat 2:00-4:00 p.m., $40, Beginner, 미술(Art) 관련 조건을 만족합니다."
+      }
+    ]
+  },
+  {
+    id: "p3",
+    title: "Part 3: Information",
+    timeSec: 600,
+    passage: `
+      <h3>The Rise of Vertical Farming</h3>
+      <p><strong>A.</strong> Traditional agriculture requires vast amounts of arable land and fresh water, both of which are becoming increasingly scarce due to climate change and rapid urbanization. In response, vertical farming—the practice of growing crops in vertically stacked layers indoors—has emerged as a promising alternative. By utilizing controlled environments, vertical farms can operate year-round regardless of external weather conditions.</p>
+      <p><strong>B.</strong> One of the greatest advantages of vertical farming is its remarkable water efficiency. Through hydroponic and aeroponic systems, plants receive nutrient-rich water directly to their roots, and any unused moisture is recycled. Consequently, vertical farms use up to 95 percent less water than conventional open-field farms. Furthermore, because these facilities are sealed off from pests, chemical pesticides are completely unnecessary.</p>
+      <p><strong>C.</strong> Despite these environmental benefits, vertical farming faces significant economic hurdles. Setting up an indoor farm demands substantial upfront capital for LED lighting, climate control systems, and automated sensors. Additionally, the electricity required to maintain artificial sunlight and temperature levels results in high ongoing operational costs, making it difficult for vertical farms to compete with the low prices of conventionally grown produce.</p>
+      <p><strong>D.</strong> Currently, most commercial vertical farms focus on fast-growing, high-margin crops such as leafy greens, herbs, and strawberries. Staple crops like wheat, rice, and corn remain impractical to grow indoors because they require too much space and energy relative to their market value. Experts believe that as renewable energy becomes cheaper, vertical farming will expand to a wider variety of foods in the coming decades.</p>
+    `,
+    questions: [
+      {
+        q: "8. Reasons why certain major grain crops are not yet suitable for indoor farming.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 3,
+        exp: "D 문단: Staple crops like wheat, rice, and corn remain impractical..."
+      },
+      {
+        q: "9. How vertical farming eliminates the need for chemical bug sprays.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 1,
+        exp: "B 문단: sealed off from pests, chemical pesticides are completely unnecessary"
+      },
+      {
+        q: "10. The exact percentage of global food currently produced by vertical farms.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 4,
+        exp: "E (Not Given): 전 세계 식량 생산량 중 수직농장 비율은 지문에 언급되지 않았습니다."
+      },
+      {
+        q: "11. Financial challenges related to energy consumption and initial setup.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 2,
+        exp: "C 문단: substantial upfront capital & high ongoing operational costs (electricity)"
+      }
+    ]
+  },
+  {
+    id: "p4",
+    title: "Part 4: Viewpoints",
+    timeSec: 780,
+    passage: `
+      <h3>Should Cities Ban Cars from Downtown Cores?</h3>
+      <p>Many major cities around the world are considering or implementing car-free zones in their downtown cores. Supporters argue that removing private vehicles drastically reduces air pollution, lowers carbon emissions, and creates safer, more vibrant streets for pedestrians and cyclists. Local cafés and retail shops in pedestrian-only areas often report higher foot traffic and increased sales.</p>
+      <p><strong>Elena Vance (Urban Planner):</strong> "Car-free downtowns are the future of sustainable cities. When we prioritize people over vehicles, public spaces become healthier and more welcoming. Of course, this transition only succeeds when paired with reliable, frequent public transit."</p>
+      <p><strong>Marcus Chen (Small Business Owner):</strong> "While the environmental goal is admirable, banning cars abruptly can hurt small businesses that rely on customers driving in from the suburbs. Delivery trucks also face logistical nightmares. Without massive parking hubs near the perimeter, many shop owners will struggle to survive."</p>
+    `,
+    questions: [
+      {
+        q: "12. What is Elena Vance's main condition for a successful car-free downtown?",
+        opts: [
+          "Lowering taxes for downtown cafés",
+          "Providing dependable public transportation",
+          "Building larger underground parking lots",
+          "Allowing delivery trucks during rush hour"
+        ],
+        ans: 1,
+        exp: "reliable, frequent public transit ↔ dependable public transportation"
+      },
+      {
+        q: "13. What is Marcus Chen's primary concern about banning cars?",
+        opts: [
+          "Air pollution will increase in the suburbs.",
+          "Pedestrians will block shop entrances.",
+          "Suburban shoppers and deliveries will face difficulties, hurting local shops.",
+          "Public transit is too expensive to build."
+        ],
+        ans: 2,
+        exp: "customers driving in from the suburbs / Delivery trucks face logistical nightmares"
+      },
+      {
+        q: "14. Comment blank: 'I agree with Marcus. Last summer, my street became pedestrian-only, and ________ because people couldn't find anywhere to park.'",
+        opts: [
+          "my store's revenue dropped noticeably",
+          "air quality got much worse",
+          "delivery trucks arrived much faster",
+          "more suburban drivers visited my shop"
+        ],
+        ans: 0,
+        exp: "Marcus의 주장(주차 문제로 소상공인 매출 타격)과 일치합니다."
+      }
+    ]
+  }
+];
+
+const writingData = [
+  {
+    id: "w1a",
+    title: "Task 1-A: Formal Email (27분)",
+    timeSec: 1620,
+    prompt: `
+      <h3>Task 1-A: Formal Email (150~200 words)</h3>
+      <p>당신은 최근 동네 커뮤니티 센터(Community Centre)의 월간 헬스장 멤버십에 등록했습니다. 하지만 지난 2주 동안 여러 시설 문제로 인해 운동을 제대로 하지 못했습니다. 센터 매니저(Manager)에게 이메일을 작성하세요.</p>
+      <ul class="bullet-list">
+        <li>언제 등록했고 어떤 시설 문제들을 겪었는지 설명하세요. (예: 고장 난 러닝머신, 샤워실 온수 문제 등)</li>
+        <li>이 문제가 당신의 일상에 어떤 불편을 주었는지 말하세요.</li>
+        <li>매니저에게 원하는 조치(수리 일정 안내, 부분 환불 또는 기간 연장 등)를 명확히 요청하세요.</li>
+      </ul>
+    `,
+    hint: `
+      <p><strong>Formal 뼈대:</strong> Dear Sir or Madam, → I am writing to express my concern regarding... → First of all, ... Furthermore, ... → Therefore, I would appreciate it if you could... → I look forward to hearing from you. Sincerely,</p>
+      <p><strong>어휘 업그레이드:</strong> bad → unacceptable / inconvenient, problem → issue / concern, very → extremely / significantly</p>
+    `
+  },
+  {
+    id: "w1b",
+    title: "Task 1-B: Informal Email (27분)",
+    timeSec: 1620,
+    prompt: `
+      <h3>Task 1-B: Informal Email (150~200 words)</h3>
+      <p>다음 주 토요일에 친한 친구 Alex가 이사를 합니다. 원래 도와주기로 약속했지만, 갑자기 피할 수 없는 사정이 생겨 못 가게 되었습니다. Alex에게 이메일을 작성하세요.</p>
+      <ul class="bullet-list">
+        <li>못 가게 된 것에 대해 진심으로 사과하고 구체적인 이유를 설명하세요.</li>
+        <li>대신 도움을 줄 수 있는 다른 방법이나 대안을 제안하세요.</li>
+        <li>다음 주 중에 만날 수 있는 시간을 제안하며 마무리하세요.</li>
+      </ul>
+    `,
+    hint: `
+      <p><strong>Informal 뼈대:</strong> Hi Alex, → I'm so sorry to tell you this, but... → To make up for it, how about...? → Let's grab dinner next week! Best,</p>
+    `
+  },
+  {
+    id: "w2",
+    title: "Task 2: Survey Response (26분)",
+    timeSec: 1560,
+    prompt: `
+      <h3>Task 2: Survey Response (150~200 words)</h3>
+      <p>당신이 거주하는 시(City)에서 도심 공원 내 유휴 부지 활용 방안에 대해 시민 설문조사를 진행하고 있습니다. 아래 두 가지 옵션 중 <strong>하나를 선택</strong>하여 의견을 작성하세요.</p>
+      <ul class="bullet-list">
+        <li><strong>Option A:</strong> 무료 야외 운동 기구 및 조깅 트랙 설치 (Outdoor Fitness & Jogging Track)</li>
+        <li><strong>Option B:</strong> 지역 주민들을 위한 소규모 야외 공연장 및 문화 광장 조성 (Outdoor Performance Stage & Cultural Plaza)</li>
+      </ul>
+    `,
+    hint: `
+      <p><strong>4문단 공식:</strong> 서론(명확한 선택) → 본론1(이유1 + 예시) → 본론2(이유2 + 반대 옵션 단점) → 결론(요약 및 재확인)</p>
+      <p><strong>주의:</strong> 양쪽 다 좋다는 중립적 결론 금지!</p>
+    `
+  }
+];
+
+const speakingData = [
+  { id: "s1", title: "Task 1: Advice", prep: 30, speak: 90, prompt: "<h3>Task 1: Giving Advice (준비 30초 / 답변 90초)</h3><p>친구 Sarah가 최근 재택근무를 시작했는데, 집에서는 집중이 잘 안 되고 업무 시간과 개인 시간의 경계가 무너져서 스트레스를 받고 있습니다. Sarah에게 실질적인 조언을 해주세요.</p>", hint: "Hi Sarah, I heard you're having a hard time with... First of all, I recommend... Secondly, it's a great idea to..." },
+  { id: "s2", title: "Task 2: Experience", prep: 30, speak: 60, prompt: "<h3>Task 2: Personal Experience (준비 30초 / 답변 60초)</h3><p>지금까지 살면서 예상치 못한 실수나 난처한 상황을 겪었지만, 결과적으로 좋은 교훈을 얻었던 경험에 대해 이야기해 주세요.</p>", hint: "One memorable experience I had was when... (반드시 과거 시제 유지!) Looking back, it taught me that..." },
+  { id: "s3", title: "Task 3: Scene", prep: 30, speak: 60, prompt: "<h3>Task 3: Describing a Scene (준비 30초 / 답변 60초)</h3><p><strong>장면:</strong> 주말 오후 동네 카페. 오른쪽 전경 테이블에 젊은 남녀가 노트북을 켜고 심각하게 대화 중(커피잔 2개). 왼쪽 카운터에서는 바리스타가 커피를 내리고 손님 3명이 줄을 서 있음. 창밖으로 비가 내리고 우산 쓴 사람들이 지나감.</p>", hint: "This picture shows a lively scene at a café. In the foreground... On the left side... In the background... (현재진행형 is/are + -ing 사용!)" },
+  { id: "s4", title: "Task 4: Predictions", prep: 30, speak: 60, prompt: "<h3>Task 4: Making Predictions (준비 30초 / 답변 60초)</h3><p>위 Task 3의 카페 장면에서 앞으로 어떤 일들이 일어날지 예측해서 설명하세요.</p>", hint: "Based on this picture, several things are likely to happen next. First, ... will probably... Second, ... might..." },
+  { id: "s5", title: "Task 5: Persuading", prep: 60, speak: 60, prompt: "<h3>Task 5: Comparing & Persuading (준비 60초 / 답변 60초)</h3><p>룸메이트 Chris와 거실 소파 구매 중. Chris는 Option B를 원하지만, 당신은 하나를 골라 설득해야 합니다.<br/><strong>Option A:</strong> 가죽 3인용 ($900, 관리 쉬움, 무료배송)<br/><strong>Option B:</strong> 패브릭 L자형 ($1,200, 4~5인용, 얼룩 관리 어려움, 배송비 $100)</p>", hint: "Hi Chris, I strongly think we should go with Option A because... I know you like Option B, but..." },
+  { id: "s6", title: "Task 6: Difficult Situation", prep: 60, speak: 60, prompt: "<h3>Task 6: Dealing with a Difficult Situation (준비 60초 / 답변 60초)</h3><p>직장 동료 Mark에게 $200를 빌려줬고 금요일까지 갚기로 했는데, 금요일이 지나도 아무 말이 없습니다. 주말에 꼭 써야 할 돈이라 Mark에게 정중하지만 분명하게 돌려달라고 말하세요.</p>", hint: "Hi Mark, I'm sorry to bring this up, but... I really need the money this weekend because... Could you transfer it by today?" },
+  { id: "s7", title: "Task 7: Opinions", prep: 30, speak: 90, prompt: "<h3>Task 7: Expressing Opinions (준비 30초 / 답변 90초)</h3><p><strong>주제:</strong> '대중교통(버스, 지하철) 요금을 모든 시민에게 완전 무료로 제공해야 한다.' 찬성 또는 반대 입장을 밝히고 이유 2가지와 예시를 들어 설명하세요.</p>", hint: "Personally, I strongly agree/disagree with the idea that... First of all, ... For instance, ... Secondly, ..." },
+  { id: "s8", title: "Task 8: Unusual Situation", prep: 30, speak: 60, prompt: "<h3>Task 8: Describing an Unusual Situation (준비 30초 / 답변 60초)</h3><p><strong>장면:</strong> 공원을 산책하다가 정장을 차려입은 남자 5명이 나무 위에 나란히 앉아 노트북으로 화상 회의를 하고, 나무 밑에는 골든 리트리버가 서류 가방을 물고 앉아 있는 모습을 보았습니다. 친구에게 전화로 설명하세요.</p>", hint: "Hi [이름], you won't believe what I'm looking at right now! I'm at the park, and..." }
+];
+
+let currentMode = 'reading';
+let currentReadingIdx = 0;
+let currentWritingIdx = 0;
+let currentSpeakingIdx = 0;
+
+let timerInterval = null;
+let remainingSec = 660;
+let timerRunning = false;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, '0');
+  const s = (sec % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+}
+function setTimer(sec) {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  remainingSec = sec;
+  document.getElementById('timerDisplay').textContent = formatTime(sec);
+  document.getElementById('timerToggleBtn').textContent = '시작';
+}
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerToggleBtn').textContent = '재개';
+  } else {
+    timerRunning = true;
+    document.getElementById('timerToggleBtn').textContent = '일시정지';
+    timerInterval = setInterval(() => {
+      if (remainingSec > 0) {
+        remainingSec--;
+        document.getElementById('timerDisplay').textContent = formatTime(remainingSec);
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerToggleBtn').textContent = '완료';
+        alert('시간이 종료되었습니다!');
+      }
+    }, 1000);
+  }
+}
+function resetTimer() {
+  if (currentMode === 'reading') setTimer(readingData[currentReadingIdx].timeSec);
+  else if (currentMode === 'writing') setTimer(writingData[currentWritingIdx].timeSec);
+  else setTimer(speakingData[currentSpeakingIdx].speak);
+}
+
+function switchMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('readingSection').classList.toggle('hidden', mode !== 'reading');
+  document.getElementById('writingSection').classList.toggle('hidden', mode !== 'writing');
+  document.getElementById('speakingSection').classList.toggle('hidden', mode !== 'speaking');
+  resetTimer();
+}
+
+// READING
+function renderReadingNav() {
+  const nav = document.getElementById('readingNav');
+  nav.innerHTML = readingData.map((p, idx) =>
+    `<button class="${idx === currentReadingIdx ? 'active' : ''}" onclick="loadReading(${idx})">${p.title}</button>`
+  ).join('');
+}
+function loadReading(idx) {
+  currentReadingIdx = idx;
+  renderReadingNav();
+  const part = readingData[idx];
+  document.getElementById('readingPassage').innerHTML = part.passage;
+  document.getElementById('readingScoreBanner').style.display = 'none';
+  document.getElementById('readingQuestions').innerHTML = part.questions.map((item, qi) => `
+    <div class="question-item" id="qbox_${qi}">
+      <div class="question-title">${item.q}</div>
+      ${item.opts.map((opt, oi) => `
+        <label class="option-label">
+          <input type="radio" name="rq_${qi}" value="${oi}" /> ${String.fromCharCode(65 + oi)}) ${opt}
+        </label>
+      `).join('')}
+      <div class="explanation" id="exp_${qi}">💡 <strong>해설:</strong> ${item.exp}</div>
+    </div>
+  `).join('');
+  setTimer(part.timeSec);
+}
+function gradeReading() {
+  const part = readingData[currentReadingIdx];
+  let correctCount = 0;
+  part.questions.forEach((item, qi) => {
+    const selected = document.querySelector(`input[name="rq_${qi}"]:checked`);
+    const box = document.getElementById(`qbox_${qi}`);
+    const exp = document.getElementById(`exp_${qi}`);
+    box.classList.remove('correct', 'wrong');
+    if (selected && parseInt(selected.value) === item.ans) {
+      box.classList.add('correct');
+      correctCount++;
+    } else {
+      box.classList.add('wrong');
+    }
+    exp.style.display = 'block';
+  });
+  const banner = document.getElementById('readingScoreBanner');
+  const pct = Math.round((correctCount / part.questions.length) * 100);
+  banner.textContent = `점수: ${correctCount} / ${part.questions.length} (${pct}%) — 목표: 75% 이상`;
+  banner.style.display = 'block';
+}
+
+// WRITING
+function renderWritingNav() {
+  const nav = document.getElementById('writingNav');
+  nav.innerHTML = writingData.map((w, idx) =>
+    `<button class="${idx === currentWritingIdx ? 'active' : ''}" onclick="loadWriting(${idx})">${w.title}</button>`
+  ).join('');
+}
+function loadWriting(idx) {
+  currentWritingIdx = idx;
+  renderWritingNav();
+  const item = writingData[idx];
+  document.getElementById('writingPrompt').innerHTML = item.prompt;
+  document.getElementById('writingHint').innerHTML = item.hint;
+  setTimer(item.timeSec);
+}
+function updateWordCount() {
+  const text = document.getElementById('writingArea').value.trim();
+  const count = text ? text.split(/\s+/).length : 0;
+  const badge = document.getElementById('wordCountBadge');
+  badge.textContent = `${count} words`;
+  badge.classList.remove('good', 'over');
+  if (count >= 150 && count <= 200) badge.classList.add('good');
+  else if (count > 200) badge.classList.add('over');
+}
+function copyWritingForAI() {
+  const text = document.getElementById('writingArea').value.trim();
+  if (!text) { alert('먼저 답안을 작성해 주세요.'); return; }
+  const promptTitle = writingData[currentWritingIdx].title;
+  const bundle = `아래는 CELPIP ${promptTitle}에 대한 내 답안이야. CELPIP 채점 기준에 따라 예상 점수를 알려주고, Level 8 이상을 받기 위해 고쳐야 할 문법 실수, 어색한 표현, 더 좋은 동의어(Paraphrasing)를 정리해준 뒤 Level 9 모범 답안으로 다듬어줘.\n\n[내 답안]\n${text}`;
+  navigator.clipboard.writeText(bundle).then(() => {
+    document.getElementById('copyStatus').textContent = '✅ AI 첨삭 프롬프트와 함께 클립보드에 복사되었습니다! 채팅창에 그대로 붙여넣으세요.';
+  });
+}
+
+// SPEAKING
+function renderSpeakingNav() {
+  const nav = document.getElementById('speakingNav');
+  nav.innerHTML = speakingData.map((s, idx) =>
+    `<button class="${idx === currentSpeakingIdx ? 'active' : ''}" onclick="loadSpeaking(${idx})">${s.title}</button>`
+  ).join('');
+}
+function loadSpeaking(idx) {
+  currentSpeakingIdx = idx;
+  renderSpeakingNav();
+  const item = speakingData[idx];
+  document.getElementById('speakingPrompt').innerHTML = item.prompt;
+  document.getElementById('speakingHint').innerHTML = item.hint;
+  document.getElementById('prepTimerBtn').textContent = `준비 타이머 (${item.prep}s)`;
+  document.getElementById('speakTimerBtn').textContent = `답변 타이머 (${item.speak}s)`;
+  setTimer(item.speak);
+}
+function startSpeakingPhase(phase) {
+  const item = speakingData[currentSpeakingIdx];
+  setTimer(phase === 'prep' ? item.prep : item.speak);
+  toggleTimer();
+}
+
+let mediaRecorder = null;
+let audioChunks = [];
+async function toggleRecording() {
+  const btn = document.getElementById('recBtn');
+  const status = document.getElementById('recStatus');
+  const audio = document.getElementById('audioPlayback');
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    btn.textContent = '● 녹음 시작';
+    btn.style.background = '#0f766e';
+    status.textContent = '녹음 완료! 아래 플레이어로 내 답변을 들어보세요.';
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      audio.src = URL.createObjectURL(blob);
+      audio.style.display = 'block';
+      stream.getTracks().forEach(t => t.stop());
+    };
+    mediaRecorder.start();
+    btn.textContent = '■ 녹음 중지';
+    btn.style.background = '#dc2626';
+    status.textContent = '🎙️ 녹음 중... (2초 이상 멈추지 말고 끝까지 말하세요!)';
+  } catch (err) {
+    status.textContent = '⚠️ 마이크 권한이 없거나 브라우저에서 차단되었습니다. 스마트폰 녹음기를 함께 사용해 주세요.';
+  }
+}
+
+// Init
+loadReading(0);
+loadWriting(0);
+loadSpeaking(0);
+</script>
+</body>
+</html>
