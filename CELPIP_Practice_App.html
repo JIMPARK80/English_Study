@@ -423,50 +423,6 @@ const readingData = [
         exp: "이메일 전체 목적이 유럽 여행 일정을 공유하고 비엔나 도착 시간(7월 3일 오전 10시)에 맞춰 Phil과 일정을 조율('Please let me know if this works for you')하는 것이므로 C가 정답입니다. (A, B, D는 세부 사항)"
       },
       {
-        q: "3. Shipping the bicycle will cost",
-        opts: [
-          "£20.",
-          "£100.",
-          "£120.",
-          "£200."
-        ],
-        ans: 0,
-        exp: "본문: 'just an extra £20 on top of the £100 bike rental fee' → 배송비(shipping)만 따로 £20입니다. (£100=대여료, £120=대여+배송 합계, £200=비행기값)"
-      },
-      {
-        q: "4. After Paris, the other cyclists will",
-        opts: [
-          "continue on to Berlin.",
-          "ship their bikes.",
-          "meet up with Phil.",
-          "return to London."
-        ],
-        ans: 3,
-        exp: "본문: 'my friends are going to bike home' / 'After my friends leave for London' → 다른 자전거 일행(친구들)은 런던으로 돌아갑니다. (A, B, C는 모두 Jack이 하는 행동)"
-      },
-      {
-        q: "5. Jack is",
-        opts: [
-          "inviting Phil on a bike trip.",
-          "hoping to meet Phil.",
-          "asking Phil for advice.",
-          "offering Phil help."
-        ],
-        ans: 1,
-        exp: "본문: 'I'm hoping that you'll still be there then! ... would love for you to tour it with me.' → 비엔나에서 Phil을 만나기를 바라고 있습니다. (자전거 여행은 런던 친구들과 하는 것)"
-      },
-      {
-        q: "6. Jack is mainly interested in",
-        opts: [
-          "shipping the bike back to London.",
-          "learning to speak French.",
-          "coordinating his trip plans.",
-          "exploring the Paris cafés."
-        ],
-        ans: 2,
-        exp: "이메일 전체 목적이 유럽 여행 일정을 공유하고 비엔나 도착 시간(7월 3일 오전 10시)에 맞춰 Phil과 일정을 조율('Please let me know if this works for you')하는 것이므로 C가 정답입니다. (A, B, D는 세부 사항)"
-      },
-      {
         q: "7. (Reply) I'm glad to hear that you are ______.",
         opts: [
           "taking some time off",
@@ -665,151 +621,123 @@ const readingData = [
         opts: ["A", "B", "C", "D", "E (Not Given)"],
         ans: 0,
         exp: "A 문단: 'creativity incubator' ↔ 'nurturing', 'more famous participants (Oscar Peterson, W. O. Mitchell, Sharon Pollock)' ↔ 'renowned talent'"
-      }
-    ]
-  },
-  {
-    id: "housing",
-    title: "공식 Part 2: Housing",
-    timeSec: 540,
-    passage: `
-      <h3>Housing Options Chart</h3>
-      <table class="diagram">
-        <tr><th>Property</th><th>Location & Type</th><th>Details</th></tr>
-        <tr>
-          <td><strong>The Winston</strong></td>
-          <td>Heart of the city, newly-built 18-floor high-rise (short walk to transit & shopping)</td>
-          <td>2-bed, 2-floor penthouse; dishwasher/washer/dryer; fitness & games room; $2,200/mo (hydro extra); Aug 1st</td>
-        </tr>
-        <tr>
-          <td><strong>Waterside Heights</strong></td>
-          <td>Quiet ravine beside U of B campus (apartment)</td>
-          <td>3-bed, 2-bath; 2 parking spaces included; ensuite laundry; $2,100/mo + utilities; Sep 1st</td>
-        </tr>
-        <tr>
-          <td><strong>Pike Estates</strong></td>
-          <td>Outside of town off Hwy 415 (5-min drive to U of B, 15-min to downtown; townhouse)</td>
-          <td>2-bed; 1 parking space; laundry connections in basement; $2,200/mo + utilities; available immediately</td>
-        </tr>
-        <tr>
-          <td><strong>The Montfort</strong></td>
-          <td>40-min bus ride to campus (century-old apartment, students welcome)</td>
-          <td>2-bed; parking for monthly fee; laundromat 10 mins away; $1,900/mo all included; Sep 1st</td>
-        </tr>
-      </table>
-      <h3>Email: Decision Time!</h3>
-      <p><strong>To:</strong> Sabrina P &lt;sabrina.p@uofb.ca&gt;<br/><strong>From:</strong> Zahra S &lt;zahra.s@uofb.ca&gt;</p>
-      <p>Hi Sabrina,<br/>I know we've been talking about this for some time, but with the school year approaching, I think we really need to decide where to live. I've compiled a list of <strong>1.______</strong>—see attached.<br/>As for the location, I know that you want to be close to the <strong>2.______</strong>, so the penthouse listing will probably appeal most to you. However, to minimize my debts, I've decided to avoid taking out a student loan this year. With that in mind, I'm leaning towards the <strong>3._____</strong>. Financially speaking, <strong>4._____</strong> could also be a good choice since it gives us the option of renting out the extra room. Pike Estates really looks like a wonderful place. It's too bad that we would need to <strong>5.________</strong>.<br/>Let me know what you think, and I'll start making calls tomorrow.<br/>Zahra</p>
-    `,
-    questions: [
-      {
-        q: "1. I've compiled a list of ______—see attached.",
-        opts: [
-          "houses near the school",
-          "apartments to consider",
-          "rooms for rent to call",
-          "on-campus student housing"
-        ],
-        ans: 1,
-        exp: "표의 매물들은 1인용 방(C)도 아니고, 교내 기숙사(D)도 아니며, 학교 근처 단독주택(A)도 아닙니다(시내 고층빌딩·버스 40분 거리 등 포함). 전체가 검토할 만한 임대 아파트/유닛 목록이므로 B가 정답입니다."
       },
       {
-        q: "2. I know that you want to be close to the ______, so the penthouse listing will probably appeal most to you.",
-        opts: [
-          "downtown nightlife",
-          "U of B campus",
-          "highway to school",
-          "historic district"
-        ],
-        ans: 0,
-        exp: "펜트하우스 매물(The Winston)은 'right in the heart of the city(시내 중심가)'에 있으므로 downtown nightlife(A)가 정답입니다. (B=Waterside Heights, C=Pike Estates, D=The Montfort)"
-      },
-      {
-        q: "3. With that in mind, I'm leaning towards the _____.",
-        opts: [
-          "high-rise building",
-          "ravine complex",
-          "out-of-town townhome",
-          "historic building"
-        ],
+        q: "2. The Centre has broadened the scope of its programs beyond the arts.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
         ans: 3,
-        exp: "빚을 줄이기 위해 학자금 대출을 피하려 하므로 가장 저렴한 매물($1,900/month, all included)인 The Montfort(historic building, 'century-old architectural gem')가 정답입니다."
+        exp: "D 문단: 'In addition to its focus on the arts... also offers programs in leadership... Other non-arts programs...' ↔ 'broadened the scope beyond the arts'"
       },
       {
-        q: "4. Financially speaking, _____ could also be a good choice since it gives us the option of renting out the extra room.",
-        opts: [
-          "The Winston",
-          "Waterside Heights",
-          "Pike Estates",
-          "The Montfort"
-        ],
-        ans: 1,
-        exp: "두 사람(Zahra & Sabrina)이 쓰고도 남는 방(extra room)을 세주려면 3베드룸이어야 합니다. 표에서 유일한 3-bedroom 유닛은 Waterside Heights(B)입니다."
-      },
-      {
-        q: "5. Pike Estates really looks like a wonderful place. It's too bad that we would need to ________.",
-        opts: [
-          "park on the street",
-          "drive 15 minutes to campus",
-          "wait before moving in",
-          "use the basement for laundry"
-        ],
-        ans: 3,
-        exp: "Pike Estates 표: 'laundry connections in basement' ↔ 'use the basement for laundry' (B: 캠퍼스는 차로 5분, 다운타운이 15분 / C: available immediately 즉시 입주 가능 / A: 1 parking space 있음)"
-      },
-      {
-        q: "6. What is true about Zahra?",
-        opts: [
-          "She is starting school soon.",
-          "She wants to move tomorrow.",
-          "She wants to live close to the school campus.",
-          "She is asking Sabrina to contact the landlords."
-        ],
-        ans: 0,
-        exp: "이메일: 'with the school year approaching' / 'student loan this year' → 개학이 다가오고 있습니다(A). (B: 내일 이사 X, 내일 전화 시작 O / C: 40분 거리 The Montfort 선호 / D: 본인이 전화함)"
-      },
-      {
-        q: "7. What is Zahra worried about?",
-        opts: [
-          "finding a tenant",
-          "spending money",
-          "using public transportation",
-          "falling behind her studies"
-        ],
-        ans: 1,
-        exp: "이메일: 'to minimize my debts, I've decided to avoid taking out a student loan' / 'Financially speaking...' → 빚과 지출(spending money)을 걱정하고 있습니다."
-      },
-      {
-        q: "8. What does Zahra's email show?",
-        opts: [
-          "She thinks this is an urgent matter.",
-          "Sabrina is not interested in moving.",
-          "She wants one location in particular.",
-          "Sabrina will not want a roommate."
-        ],
-        ans: 0,
-        exp: "제목 'Decision Time!', 'with the school year approaching, I think we really need to decide where to live', 'start making calls tomorrow' → 시급한 일이라고 생각함(A)."
-      }
-    ]
-  },
-  {
-    id: "banff",
-    title: "공식 Part 3: Banff Centre",
-    timeSec: 600,
-    passage: `
-      <h3>The Banff Centre</h3>
-      <p><strong>A.</strong> Although established in 1933 as a drama school, the Banff Centre (formerly the Banff School of Fine Arts), in the Rocky Mountains of Alberta, now offers programs in dance, music, film, literature, visual arts, and new media (art that utilizes communicative technologies and digital media). It has been called the largest arts and creativity incubator on the planet, an attribute justified by the over 7,000 artists who participate in its programs. Some of the more famous participants include Oscar Peterson, who set up a Jazz Workshop at the Centre in 1974, W. O. Mitchell, who received the first annual Banff Centre School of Fine Arts Award, and Sharon Pollock, one of Canada's leading English playwrights.</p>
-      <p><strong>B.</strong> Despite its worldwide fame, very few people in Canada have heard of the Centre. For that reason, plans have been developed to establish several radio stations, a television channel, a website, and a publishing venture in order to promote the Centre—both its artists and its works. In addition, performance and exhibition venues for the artists’ works will begin to include spaces in downtown Banff.</p>
-      <p><strong>C.</strong> Financial aid is provided, in part due to government grants, so acceptance to any of the Centre’s programs (which focus on applied research, independent study, creation, collaboration, production, performance, and/or dissemination of new work) is based on creative rather than financial capacity. Revenue is also generated by the many performances and festivals featuring the participants’ work and by the Centre’s conference facilities, which can accommodate groups of up to 1,000 people with 60 meeting spaces, 400 hotel rooms and suites, dining rooms, and recreation facilities.</p>
-      <p><strong>D.</strong> In addition to its focus on the arts, through the Peter Lougheed Leadership Institute and in connection with the University of Alberta, the Banff Centre also offers programs in leadership, including specialized programs for indigenous peoples. As with its arts programs, the focus is on innovation, particularly given the belief that a different type of leader and a different definition of leadership is now required. Other non-arts programs foster the development of creative solutions to environmental and sustainability concerns. These programs are particularly appropriate, given the Centre’s unique and amazing location in the mountains. Consistent with these programs, the Centre itself is managed in a very “green” way, aiming for minimal impact on the environment.</p>
-      <p><strong>E.</strong> Not given in any of the above paragraphs.</p>
-    `,
-    questions: [
-      {
-        q: "1. The Centre is known for nurturing some renowned talent.",
+        q: "3. The Banff Centre shifted from one-disciplines to multidisciplinary fine arts programming.",
         opts: ["A", "B", "C", "D", "E (Not Given)"],
         ans: 0,
-        exp: "A 문단: 'creativity incubator' ↔ 'nurturing', 'more famous participants (Oscar Peterson, W. O. Mitchell, Sharon Pollock)' ↔ 'renowned talent'"
+        exp: "A 문단: 'established in 1933 as a drama school(단일 분야) ... now offers programs in dance, music, film, literature, visual arts, and new media(다분야 순수예술)'"
+      },
+      {
+        q: "4. Until recently, performances of works by the Centre's artists did not occur in downtown Banff.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 1,
+        exp: "B 문단: 'performance and exhibition venues for the artists’ works will begin to include spaces in downtown Banff.' → 앞으로 포함하기 시작할 것이므로 최근까지는 밴프 시내에서 열리지 않았음을 알 수 있습니다."
+      },
+      {
+        q: "5. The Centre leadership programs are popular among resort and hotel operators.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 4,
+        exp: "E (Not Given): D 문단에 리더십 프로그램, C 문단에 센터 내 호텔 객실(400개) 언급은 있지만, 리조트·호텔 운영자들에게 리더십 프로그램이 인기 있다는 내용은 어디에도 없습니다."
+      },
+      {
+        q: "6. In order to raise its profile, the Centre has devised a new strategy.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 1,
+        exp: "B 문단: 'plans have been developed ... in order to promote the Centre' ↔ 'devised a new strategy ... raise its profile'"
+      },
+      {
+        q: "7. The Banff Centre is able to provide many services for conventions.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 2,
+        exp: "C 문단: 'conference facilities, which can accommodate groups of up to 1,000 people with 60 meeting spaces, 400 hotel rooms and suites, dining rooms, and recreation facilities' ↔ 'provide many services for conventions'"
+      },
+      {
+        q: "8. Tuition fees are not an obstacle for participation in the Centre's program.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 2,
+        exp: "C 문단: 'Financial aid is provided... acceptance... is based on creative rather than financial capacity.' ↔ 'Tuition fees are not an obstacle'"
+      },
+      {
+        q: "9. The Centre's picturesque location has inspired artistic works on ecological themes.",
+        opts: ["A", "B", "C", "D", "E (Not Given)"],
+        ans: 4,
+        exp: "E (Not Given): D 문단은 아름다운 산속 위치가 환경 문제를 다루는 '비예술 프로그램(non-arts programs)'에 적합하다고만 했지, 환경 주제의 '예술 작품(artistic works)'에 영감을 주었다는 내용은 없습니다."
+      }
+    ]
+  },
+  {
+    id: "workplace",
+    title: "공식 Part 4: Social Media",
+    timeSec: 780,
+    passage: `
+      <h3>Social Media &amp; Smartphones in the Workplace</h3>
+      <p>For today’s employers, social media and smartphones are wreaking havoc with traditional work schedules. Gone are the 15-minute break and 30-minute lunch at set times with uninterrupted work in between, although some organizations try to enforce these traditional boundaries. As posting, liking, commenting, tweeting, and texting lead to unpredictable time use patterns, employers struggle to find ways to watch for and ensure productivity.</p>
+      <p>Surveillance and controlled internet access are the traditional responses. As human resources director Jim Whynot notes, “We used to track employee computer use, watching exactly what they did and when. Now we’re too busy for intensive monitoring, so, like a lot of companies, we block distracting websites.” Informal monitoring remains a good idea, insists Isabel Simpkins, who manages a law office. “Every time I go past some colleagues’ desks, they’re on their smartphones,” she says. “Are they actually working?” Simpkins’ own boss, lawyer Burton Carstairs, allows but tacitly disapproves of social media during work hours; however, Simpkins notes that many companies ban it outright, with dire consequences for violators.</p>
+      <p>Paulette Renault, an advertising agency director, wonders whether such restrictions increase productivity or reduce morale. “Do we focus on work every minute of our seven- or eight-hour workday? Employees need breaks to re-energize or stimulate their minds, whether through social media, texting, or just shooting the breeze with colleagues at the coffee machine. Managers should track what gets accomplished and how well—not when and how. It’s possible to be highly productive while taking lots of breaks or doing two things simultaneously. Multitasking is a valuable skill.”</p>
+      <p>One thing no one will argue with is the need to differentiate productive multitasking and rude inattentiveness. Some managers habitually spend meetings with their heads bent over their smartphones instead of attending to staff input and presentations. To condone such behaviours while restricting social media access would be a double standard, Paulette Renault points out. “The solution isn’t to stamp out smartphones and Facebook in the workplace but rather to agree on the social conventions around using them.”</p>
+    `,
+    questions: [
+      {
+        q: "1. This article shows that",
+        opts: [
+          "employee monitoring boosts morale.",
+          "managers disagree on supervision practices.",
+          "employee performance should be regularly evaluated.",
+          "multitasking leads to a decrease in productivity."
+        ],
+        ans: 1,
+        exp: "Jim Whynot(사이트 차단), Isabel Simpkins(비공식 감시 찬성), Paulette Renault(결과만 추적하고 스마트폰 금지 반대) 등 관리자들의 직원 감독 방식(supervision practices)에 대한 의견이 갈리므로 B가 정답입니다."
+      },
+      {
+        q: "2. What would the legal office administrator most likely do?",
+        opts: [
+          "Insist on weekly progress updates.",
+          "Supervise employees from a distance.",
+          "Do away with productivity monitoring.",
+          "Track employees' break time activities."
+        ],
+        ans: 1,
+        exp: "법률 사무소 관리자(Isabel Simpkins)는 집중 감시 대신 책상 옆을 지나가며 지켜보는 '비공식 감시(Informal monitoring)'를 지지하므로 B(거리를 두고 감독하기)가 가장 적절합니다. (C: 감시 폐지=반대, D: 휴식시간 활동 추적 아님)"
+      },
+      {
+        q: "3. What would Paulette Renault most object to?",
+        opts: [
+          "Chatting with co-workers.",
+          "Texting during staff meetings.",
+          "Taking extended lunch breaks.",
+          "Alternating work with tweeting."
+        ],
+        ans: 1,
+        exp: "Paulette Renault는 동료와 잡담(A), 잦은 휴식(C), 멀티태스킹(D)에는 찬성하지만, '회의 중 스마트폰을 보며 무례하게 집중하지 않는 것(rude inattentiveness)'은 반대합니다(B)."
+      },
+      {
+        q: "4. What matters to everyone mentioned in the article?",
+        opts: [
+          "keeping staff motivation high",
+          "training workers to multitask",
+          "keeping an eye on employees",
+          "ensuring efficient staff output"
+        ],
+        ans: 3,
+        exp: "기사 속 모든 관리자(Jim, Isabel, Paulette 등)가 방식은 달라도 공통적으로 중요하게 여기는 것은 '생산성/효율적 업무 성과 확보(ensure productivity / what gets accomplished)'입니다(D)."
+      },
+      {
+        q: "5. Which would be the best title for this article?",
+        opts: [
+          "The case for censoring the internet at the office",
+          "Technology: A double-edged sword in the office",
+          "Experts say office multitasking has hidden benefits",
+          "Social media diminishes creativity in the office"
+        ],
+        ans: 1,
+        exp: "직장 내 스마트폰·소셜미디어가 업무 방해/예의 문제라는 단점과, 재충전·멀티태스킹이라는 장점을 모두 다루며 양측 입장을 소개하므로 '양날의 검(double-edged sword)'인 B가 가장 적절한 제목입니다."
       }
     ]
   },
